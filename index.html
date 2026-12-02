@@ -1,0 +1,1757 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pythagorean Theorem — Interactive Learning Module</title>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --blue:        #003366;
+  --blue-mid:    #004a99;
+  --blue-light:  #d6e4f7;
+  --orange:      #C8440A;
+  --orange-light:#fdf0ea;
+  --green:       #1a5c1a;
+  --green-light: #e6f4e6;
+  --red:         #8b0000;
+  --red-light:   #fdecea;
+  --yellow:      #7a5c00;
+  --yellow-light:#fff8e1;
+  --grey-100:    #f4f6f9;
+  --grey-200:    #e2e8f0;
+  --grey-400:    #94a3b8;
+  --grey-700:    #334155;
+  --white:       #ffffff;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --shadow-sm:   0 1px 4px rgba(0,0,0,0.10);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.12);
+  --focus-ring:  0 0 0 3px #4a90d9;
+  --font-base:   'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-base);
+  background: var(--grey-100);
+  color: var(--grey-700);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Skip to main content — WCAG 2.4.1 */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 8px;
+  background: var(--blue);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  z-index: 9999;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 0; }
+
+/* ═══════════════════════════════════════════
+   FOCUS STYLES — WCAG 2.4.7
+═══════════════════════════════════════════ */
+:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+header {
+  background: var(--blue);
+  color: var(--white);
+  padding: 20px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.header-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  aria-hidden: true;
+}
+
+.header-text h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.header-text p {
+  font-size: 0.82rem;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+
+.header-progress {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.progress-track {
+  background: rgba(255,255,255,0.22);
+  border-radius: 20px;
+  height: 10px;
+  width: 160px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  background: #FA8C5A;
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+  min-width: 0;
+}
+.progress-pct {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+#main-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+/* ═══════════════════════════════════════════
+   TAB NAVIGATION — WCAG 4.1.2 role="tablist"
+═══════════════════════════════════════════ */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--grey-200);
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey-700);
+  cursor: pointer;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.tab-btn:hover { background: var(--blue-light); color: var(--blue); }
+.tab-btn[aria-selected="true"] {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: var(--white);
+}
+.tab-btn.tab-done::after {
+  content: ' ✓';
+  color: var(--green);
+  font-size: 0.85em;
+}
+
+/* ═══════════════════════════════════════════
+   CARDS / PANELS
+═══════════════════════════════════════════ */
+.panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px 32px 28px;
+  margin-bottom: 20px;
+  display: none;
+}
+.panel[aria-hidden="false"] {
+  display: block;
+  animation: fadeUp 0.28s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  color: var(--blue);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3 {
+  color: var(--blue);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+p { margin-bottom: 10px; font-size: 0.97rem; }
+strong { font-weight: 700; }
+
+/* ═══════════════════════════════════════════
+   FORMULA BOX
+═══════════════════════════════════════════ */
+.formula-box {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  text-align: center;
+  margin: 20px 0;
+}
+.formula-main {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: block;
+}
+.formula-sub {
+  font-size: 0.88rem;
+  opacity: 0.78;
+  display: block;
+  margin-top: 6px;
+}
+
+/* ═══════════════════════════════════════════
+   STEP INDICATOR
+═══════════════════════════════════════════ */
+.step-indicator {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.step-pip {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--grey-200);
+  color: var(--grey-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.step-pip:hover { background: var(--blue-light); }
+.step-pip[aria-current="step"] {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+.step-pip.visited {
+  background: #90b8e0;
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   LEARN STEPS
+═══════════════════════════════════════════ */
+.learn-step { display: none; }
+.learn-step.active {
+  display: block;
+  animation: fadeUp 0.25s ease;
+}
+
+/* ═══════════════════════════════════════════
+   INFO / CALLOUT BOXES
+═══════════════════════════════════════════ */
+.callout {
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin: 14px 0;
+  border-left: 4px solid;
+}
+.callout-info {
+  background: var(--blue-light);
+  border-color: var(--blue);
+  color: #1a2a3a;
+}
+.callout-warn {
+  background: var(--yellow-light);
+  border-color: #c89a00;
+  color: #3d2e00;
+}
+
+/* ═══════════════════════════════════════════
+   TRIANGLE SVG WRAPPER
+═══════════════════════════════════════════ */
+.triangle-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+.leg-label {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--blue);
+  font-family: var(--font-base);
+}
+.hyp-label {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--orange);
+  font-family: var(--font-base);
+}
+.right-box { fill: none; stroke: #555; stroke-width: 1.8; }
+
+/* ═══════════════════════════════════════════
+   SQUARES VISUAL
+═══════════════════════════════════════════ */
+.squares-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.sq-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sq-box {
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--white);
+  transition: width 0.4s, height 0.4s, font-size 0.4s;
+}
+.sq-a { background: #1a6fbf; }
+.sq-b { background: #2e7d47; }
+.sq-c { background: var(--orange); }
+.sq-label { font-size: 0.8rem; color: var(--grey-700); font-weight: 600; }
+.op-sign {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--grey-700);
+  align-self: center;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDER CONTROL
+═══════════════════════════════════════════ */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.slider-row label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-width: 60px;
+}
+input[type="range"] {
+  width: 150px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.slider-val {
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 20px;
+}
+
+/* ═══════════════════════════════════════════
+   KNOWLEDGE CHECK (MC questions in Learn)
+═══════════════════════════════════════════ */
+.kcheck {
+  background: var(--yellow-light);
+  border-left: 4px solid #c89a00;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+.kcheck p {
+  font-weight: 600;
+  color: #3d2e00;
+  margin-bottom: 10px;
+}
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice-btn {
+  background: var(--white);
+  border: 2px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+.choice-btn.opt-correct {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: var(--green);
+}
+.choice-btn.opt-wrong {
+  border-color: var(--red);
+  background: var(--red-light);
+  color: var(--red);
+}
+.choice-btn:disabled { cursor: default; opacity: 0.85; }
+
+/* ═══════════════════════════════════════════
+   FEEDBACK BOXES
+═══════════════════════════════════════════ */
+.feedback {
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin: 10px 0;
+  border-left: 4px solid;
+  display: none;
+}
+.feedback[aria-hidden="false"] { display: block; animation: fadeUp 0.25s ease; }
+.feedback-correct {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: #0f3d0f;
+}
+.feedback-wrong {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: #5a0000;
+}
+.feedback-hint {
+  background: var(--yellow-light);
+  border-color: #c89a00;
+  color: var(--yellow);
+}
+.feedback-neutral {
+  background: var(--blue-light);
+  border-color: var(--blue);
+  color: #1a2a3a;
+}
+
+/* ═══════════════════════════════════════════
+   STEP NAV BUTTONS
+═══════════════════════════════════════════ */
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blue);
+  color: var(--white);
+  border: 2px solid var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  line-height: 1;
+}
+.btn:hover { background: var(--blue-mid); }
+.btn:active { transform: scale(0.97); }
+.btn-secondary {
+  background: transparent;
+  color: var(--blue);
+}
+.btn-secondary:hover { background: var(--blue-light); }
+.btn-orange { background: var(--orange); border-color: var(--orange); }
+.btn-orange:hover { background: #a33608; }
+.btn-ghost {
+  background: transparent;
+  border-color: var(--grey-200);
+  color: var(--grey-700);
+}
+.btn-ghost:hover { background: var(--grey-100); }
+.btn[hidden] { display: none; }
+
+/* ═══════════════════════════════════════════
+   EXPLORE TAB
+═══════════════════════════════════════════ */
+.explore-inputs {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--grey-100);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+  align-items: flex-end;
+}
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-group label {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.field-group label.lbl-a { color: #1a6fbf; }
+.field-group label.lbl-b { color: #2e7d47; }
+.field-group label.lbl-c { color: var(--orange); }
+
+.num-input {
+  border: 2px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 1rem;
+  width: 100px;
+  font-family: var(--font-base);
+  color: var(--grey-700);
+  background: var(--white);
+  transition: border-color 0.15s;
+}
+.num-input:focus { border-color: var(--blue); }
+
+/* ═══════════════════════════════════════════
+   QUIZ TAB
+═══════════════════════════════════════════ */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quiz-meta { font-size: 0.88rem; color: var(--grey-700); }
+.score-pill {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.problem-box {
+  background: var(--blue-light);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.answer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.answer-row label {
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: var(--blue);
+}
+.ans-input {
+  border: 2px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-size: 1rem;
+  width: 130px;
+  font-family: var(--font-base);
+  color: var(--grey-700);
+  background: var(--white);
+  transition: border-color 0.15s;
+}
+.ans-input:focus { border-color: var(--blue); }
+.ans-input.state-correct { border-color: var(--green); background: var(--green-light); }
+.ans-input.state-wrong   { border-color: var(--red);   background: var(--red-light); }
+.unit-txt { font-size: 0.88rem; color: var(--grey-400); }
+
+.attempt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: var(--grey-700);
+}
+.pip {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--grey-200);
+  display: inline-block;
+  transition: background 0.2s;
+}
+.pip-right { background: var(--green); }
+.pip-wrong { background: var(--red); }
+
+.quiz-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  align-items: center;
+}
+.hint-remain {
+  font-size: 0.78rem;
+  color: var(--grey-400);
+  margin-left: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   SUMMARY TAB
+═══════════════════════════════════════════ */
+.summary-center { text-align: center; }
+.big-score {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+.big-score .denom { color: var(--orange); }
+.star-row { font-size: 1.9rem; margin: 10px 0; }
+.score-track {
+  background: var(--grey-200);
+  border-radius: 20px;
+  height: 14px;
+  width: 100%;
+  max-width: 360px;
+  margin: 14px auto 6px;
+  overflow: hidden;
+}
+.score-fill {
+  background: var(--orange);
+  height: 100%;
+  border-radius: 20px;
+  transition: width 1s ease;
+}
+.summary-msg {
+  font-size: 1rem;
+  color: var(--grey-700);
+  margin: 10px 0 24px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.key-list {
+  text-align: left;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+.key-list h3 { margin-bottom: 10px; }
+.key-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+  line-height: 1.45;
+  color: var(--grey-700);
+}
+.key-item::before {
+  content: '▸';
+  color: var(--orange);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   LIVE REGION (screen reader announcements)
+═══════════════════════════════════════════ */
+.sr-announce {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   VISUALLY HIDDEN UTILITY
+═══════════════════════════════════════════ */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  #main-content { padding: 18px 12px 60px; }
+  .panel { padding: 20px 16px; }
+  .formula-main { font-size: 1.3rem; }
+  .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+  .explore-inputs { flex-direction: column; gap: 14px; }
+  header { padding: 16px 18px; }
+  .header-progress { margin-left: 0; width: 100%; }
+  .progress-track { width: 100%; flex: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   HIGH CONTRAST / FORCED COLORS
+═══════════════════════════════════════════ */
+@media (forced-colors: active) {
+  .tab-btn[aria-selected="true"] { forced-color-adjust: none; }
+  .btn { forced-color-adjust: none; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Skip navigation link -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Live region for screen reader announcements -->
+<div class="sr-announce" role="status" aria-live="polite" aria-atomic="true" id="liveRegion"></div>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════ -->
+<header role="banner">
+  <div class="header-icon" aria-hidden="true">📐</div>
+  <div class="header-text">
+    <h1>The Pythagorean Theorem</h1>
+    <p>Interactive Learning Module · Undergraduate Mathematics</p>
+  </div>
+  <div class="header-progress" role="group" aria-label="Overall module progress">
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+         aria-valuenow="0" aria-label="Module completion" id="progressTrack">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <span class="progress-pct" id="progressPct" aria-live="off">0%</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════ -->
+<main id="main-content" tabindex="-1">
+
+  <!-- TAB BAR -->
+  <div class="tab-nav" role="tablist" aria-label="Module sections">
+    <button class="tab-btn" role="tab" id="tab-learn"   aria-selected="true"  aria-controls="panel-learn"   onclick="switchTab('learn')">📚 Concepts</button>
+    <button class="tab-btn" role="tab" id="tab-explore" aria-selected="false" aria-controls="panel-explore" onclick="switchTab('explore')">🔭 Explore</button>
+    <button class="tab-btn" role="tab" id="tab-quiz"    aria-selected="false" aria-controls="panel-quiz"    onclick="switchTab('quiz')">✏️ Practice</button>
+    <button class="tab-btn" role="tab" id="tab-summary" aria-selected="false" aria-controls="panel-summary" onclick="switchTab('summary')">📊 Results</button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL 1 · CONCEPTS (LEARN)
+  ══════════════════════════════════════ -->
+  <div class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" aria-hidden="false">
+
+    <div class="step-indicator" id="stepIndicator" role="group" aria-label="Lesson steps"></div>
+
+    <!-- STEP 0 · Right Triangles & Terminology -->
+    <section class="learn-step active" id="step-0" aria-label="Step 1: Right Triangles">
+      <h2>Right Triangle Fundamentals</h2>
+      <p>A <strong>right triangle</strong> contains exactly one interior angle of 90°. This seemingly simple constraint gives rise to a profound geometric relationship that underpins fields from structural engineering to medical imaging.</p>
+      <div class="triangle-wrap" aria-label="Diagram of a right triangle with labeled sides a, b, and hypotenuse c" role="img">
+        <svg width="240" height="180" viewBox="0 0 240 180" overflow="visible" aria-hidden="true" focusable="false">
+          <polygon points="24,158 24,32 196,158" fill="#d6e4f7" stroke="#003366" stroke-width="2.5"/>
+          <rect x="24" y="138" width="20" height="20" class="right-box"/>
+          <text x="6"   y="100" class="leg-label">a</text>
+          <text x="100" y="175" class="leg-label">b</text>
+          <text x="106" y="102" class="hyp-label">c</text>
+          <text x="29"  y="26"  font-size="12" fill="#555" font-family="Segoe UI,sans-serif">90°</text>
+          <circle cx="24"  cy="32"  r="3.5" fill="#C8440A"/>
+          <circle cx="24"  cy="158" r="3.5" fill="#003366"/>
+          <circle cx="196" cy="158" r="3.5" fill="#003366"/>
+        </svg>
+      </div>
+      <p>The two shorter sides that form the right angle are called <strong>legs</strong> (denoted <em>a</em> and <em>b</em>). The side opposite the right angle — always the longest — is the <strong>hypotenuse</strong> (<em>c</em>).</p>
+
+      <div class="kcheck" role="group" aria-labelledby="kc0-label">
+        <p id="kc0-label">Knowledge check: In a right triangle used to model the cross-section of a ramp, which side represents the hypotenuse?</p>
+        <div class="choice-group" role="radiogroup" aria-labelledby="kc0-label" id="kc0-group">
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc0',false,'A leg is adjacent to the right angle, not opposite it. Consider which side spans from one base corner to the top of the ramp.')">
+            The vertical height of the ramp
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc0',false,'The horizontal base forms one leg of the right triangle. Recall which side is defined as opposite the right angle.')">
+            The horizontal base of the ramp
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc0',true,'Correct. The sloped surface connects the two ends of the right angle and is therefore opposite it — making it the hypotenuse.')">
+            The sloped surface of the ramp
+          </button>
+        </div>
+        <div class="feedback" id="kc0-fb" aria-hidden="true" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- STEP 1 · The Theorem -->
+    <section class="learn-step" id="step-1" aria-label="Step 2: The Theorem">
+      <h2>The Pythagorean Theorem</h2>
+      <p>Attributed to the ancient Greek philosopher <strong>Pythagoras</strong> (~570–495 BCE), though evidence of the relationship appears in Babylonian clay tablets over a millennium earlier, the theorem states:</p>
+      <div class="formula-box" role="math" aria-label="a squared plus b squared equals c squared">
+        <span class="formula-main">a² + b² = c²</span>
+        <span class="formula-sub">The sum of the squares of the legs equals the square of the hypotenuse</span>
+      </div>
+      <p>This holds for <em>every</em> right triangle, regardless of size or orientation. It is both necessary and sufficient: a triangle satisfies this equation <strong>if and only if</strong> it contains a right angle.</p>
+      <div class="callout callout-info">
+        <strong>Worked example:</strong> A right triangle has legs of length 3 and 4. Then a² + b² = 9 + 16 = 25, so c² = 25, giving c = 5. The triple (3, 4, 5) is the simplest <em>Pythagorean triple</em> — a set of positive integers satisfying the equation exactly.
+      </div>
+
+      <div class="kcheck" role="group" aria-labelledby="kc1-label">
+        <p id="kc1-label">A civil engineer calculates that a support beam forms a right triangle with legs of 5 m and 12 m. What is the value of a² + b² for these legs?</p>
+        <div class="choice-group" role="radiogroup" aria-labelledby="kc1-label" id="kc1-group">
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc1',false,'This sums the raw lengths, not their squares. The theorem requires you to square each leg first, then add.')">
+            17
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc1',true,'Exactly. 5² = 25 and 12² = 144; their sum is 169. This means c² = 169, so c = 13 m — a classic Pythagorean triple.')">
+            169
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc1',false,'Check the order of operations — squaring must be applied before addition. What is 5² and 12² independently?')">
+            144
+          </button>
+        </div>
+        <div class="feedback" id="kc1-fb" aria-hidden="true" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2 · Geometric Proof via Areas -->
+    <section class="learn-step" id="step-2" aria-label="Step 3: Geometric Proof">
+      <h2>A Geometric Interpretation</h2>
+      <p>One of the most intuitive proofs visualises a square constructed on each side of the triangle. The <strong>area of the square on the hypotenuse</strong> equals the combined areas of the squares on both legs.</p>
+
+      <div class="squares-row" aria-label="Visual: squares on each side of a 3-4-5 triangle" role="img">
+        <div class="sq-col">
+          <div class="sq-box sq-a" id="sq-a" style="width:72px;height:72px;" aria-label="Square on side a">a² = 9</div>
+          <span class="sq-label">Side <em>a</em></span>
+        </div>
+        <div class="op-sign" aria-hidden="true">+</div>
+        <div class="sq-col">
+          <div class="sq-box sq-b" id="sq-b" style="width:96px;height:96px;" aria-label="Square on side b">b² = 16</div>
+          <span class="sq-label">Side <em>b</em></span>
+        </div>
+        <div class="op-sign" aria-hidden="true">=</div>
+        <div class="sq-col">
+          <div class="sq-box sq-c" id="sq-c" style="width:120px;height:120px;" aria-label="Square on hypotenuse c">c² = 25</div>
+          <span class="sq-label">Hypotenuse <em>c</em></span>
+        </div>
+      </div>
+
+      <p>Adjust the sliders below to explore how the relationship holds across different triangle dimensions:</p>
+      <div class="slider-row">
+        <label for="slA" class="lbl-a" style="color:#1a6fbf;">Leg a:</label>
+        <input type="range" id="slA" min="1" max="12" value="3" aria-valuemin="1" aria-valuemax="12" aria-valuenow="3" oninput="updateSquares()"/>
+        <span class="slider-val" id="slAv" aria-live="polite">3</span>
+        <label for="slB" class="lbl-b" style="color:#2e7d47;">Leg b:</label>
+        <input type="range" id="slB" min="1" max="12" value="4" aria-valuemin="1" aria-valuemax="12" aria-valuenow="4" oninput="updateSquares()"/>
+        <span class="slider-val" id="slBv" aria-live="polite">4</span>
+      </div>
+      <div class="feedback feedback-neutral" id="sq-result" aria-hidden="false" aria-live="polite" style="display:block;"></div>
+
+      <div class="kcheck" role="group" aria-labelledby="kc2-label">
+        <p id="kc2-label">In a structural analysis, the square on one leg has area 196 cm² and the square on the other leg has area 225 cm². What is the area of the square on the hypotenuse?</p>
+        <div class="choice-group" role="radiogroup" aria-labelledby="kc2-label" id="kc2-group">
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc2',true,'Correct. 196 + 225 = 421 cm². The hypotenuse would then be √421 ≈ 20.52 cm. This is a non-integer case — most real-world triangles are.')">
+            421 cm²
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc2',false,'This appears to be one of the given leg areas alone. The theorem requires you to add both areas together.')">
+            225 cm²
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc2',false,'Reconsider — the areas are added, not averaged or subtracted. What is 196 + 225?')">
+            210.5 cm²
+          </button>
+        </div>
+        <div class="feedback" id="kc2-fb" aria-hidden="true" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3 · Solving for Hypotenuse -->
+    <section class="learn-step" id="step-3" aria-label="Step 4: Solving for the Hypotenuse">
+      <h2>Solving for the Hypotenuse</h2>
+      <p>When both legs are known, isolate <em>c</em> by taking the square root of both sides:</p>
+      <div class="callout callout-info">
+        <strong>Procedure:</strong><br>
+        1. Square each leg: compute a² and b²<br>
+        2. Sum the squares: a² + b²<br>
+        3. Take the positive square root: c = √(a² + b²)
+      </div>
+      <p>In many applied contexts the result will be irrational. It is good practice to leave answers in exact form (e.g., √50) or round to an appropriate number of significant figures.</p>
+      <div class="callout callout-warn">
+        <strong>Common error:</strong> Students sometimes compute √a² + √b² (i.e., a + b) instead of √(a² + b²). These are not equal. The square root does not distribute over addition.
+      </div>
+
+      <div class="kcheck" role="group" aria-labelledby="kc3-label">
+        <p id="kc3-label">A surveyor measures two perpendicular lot lines of 9 m and 40 m. Which expression correctly gives the diagonal distance?</p>
+        <div class="choice-group" role="radiogroup" aria-labelledby="kc3-label" id="kc3-group">
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc3',false,'This computes 9 + 40 = 49 and then takes the root — an error equivalent to √a² + √b². The square root cannot be distributed across addition.')">
+            √9 + √40
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc3',true,'Correct. √(9² + 40²) = √(81 + 1600) = √1681 = 41 m. This follows the correct procedure: square, sum, then root.')">
+            √(9² + 40²)
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc3',false,'This computes √(9 + 40) = √49, which neglects the squaring step. The legs must be squared before they are summed.')">
+            √(9 + 40)
+          </button>
+        </div>
+        <div class="feedback" id="kc3-fb" aria-hidden="true" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4 · Solving for a Leg -->
+    <section class="learn-step" id="step-4" aria-label="Step 5: Solving for a Missing Leg">
+      <h2>Solving for a Missing Leg</h2>
+      <p>When the hypotenuse and one leg are known, rearrange the equation by subtracting the known leg's square from both sides:</p>
+      <div class="callout callout-info">
+        <strong>Rearranged forms:</strong><br>
+        To find leg <em>a</em>: a = √(c² − b²)<br>
+        To find leg <em>b</em>: b = √(c² − a²)
+      </div>
+      <p>This is equivalent to the <strong>converse</strong> operation. Notice the sign change: addition becomes subtraction. This matters enormously in practice — for instance, when determining the safe working depth of a borehole given a known drilling angle and cable length.</p>
+      <div class="callout callout-warn">
+        <strong>Constraint:</strong> Because c is always the longest side, c² − a² and c² − b² are always positive. If your computation yields a negative value under the square root, check that you have correctly identified the hypotenuse.
+      </div>
+
+      <div class="kcheck" role="group" aria-labelledby="kc4-label">
+        <p id="kc4-label">An ultrasound probe is positioned 26 cm from a tissue target along the hypotenuse. The direct vertical depth to the target is 10 cm. Which expression gives the horizontal offset?</p>
+        <div class="choice-group" role="radiogroup" aria-labelledby="kc4-label" id="kc4-group">
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc4',false,'Adding the squares gives the hypotenuse squared — but here c is already known. How would you isolate the unknown leg?')">
+            √(26² + 10²)
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc4',true,'Correct. b = √(26² − 10²) = √(676 − 100) = √576 = 24 cm. The horizontal offset is 24 cm.')">
+            √(26² − 10²)
+          </button>
+          <button class="choice-btn" role="radio" aria-checked="false"
+            onclick="handleChoice(this,'kc4',false,'This takes the root of the raw difference before squaring. Both values must be squared first before subtracting.')">
+            √(26 − 10)
+          </button>
+        </div>
+        <div class="feedback" id="kc4-fb" aria-hidden="true" role="alert"></div>
+      </div>
+
+      <div class="callout callout-info" style="margin-top:16px;">
+        <strong>Looking ahead:</strong> These same principles extend into three dimensions via d = √(x² + y² + z²) and form the basis of the Euclidean distance metric used throughout data science, physics simulations, and geographic information systems.
+      </div>
+    </section>
+
+    <!-- STEP NAV -->
+    <div class="step-nav">
+      <button class="btn btn-secondary btn-ghost" id="prevBtn" onclick="changeStep(-1)" aria-label="Previous lesson step" style="visibility:hidden">← Previous</button>
+      <button class="btn" id="nextBtn" onclick="changeStep(1)" aria-label="Next lesson step">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL 2 · EXPLORE
+  ══════════════════════════════════════ -->
+  <div class="panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" aria-hidden="true">
+    <h2>Triangle Explorer</h2>
+    <p>Enter any two side lengths and leave the third blank. The module will walk through the solution procedure step by step. Enter all three to verify whether a triangle is a valid right triangle.</p>
+
+    <div class="explore-inputs" role="group" aria-label="Side length inputs">
+      <div class="field-group">
+        <label class="lbl-a" for="exa">Leg <em>a</em></label>
+        <input class="num-input" type="number" id="exa" min="0.001" step="any" placeholder="Leave blank" aria-label="Leg a" oninput="exploreDelay()"/>
+      </div>
+      <div class="field-group">
+        <label class="lbl-b" for="exb">Leg <em>b</em></label>
+        <input class="num-input" type="number" id="exb" min="0.001" step="any" placeholder="Leave blank" aria-label="Leg b" oninput="exploreDelay()"/>
+      </div>
+      <div class="field-group">
+        <label class="lbl-c" for="exc">Hypotenuse <em>c</em></label>
+        <input class="num-input" type="number" id="exc" min="0.001" step="any" placeholder="Leave blank" aria-label="Hypotenuse c" oninput="exploreDelay()"/>
+      </div>
+    </div>
+
+    <div class="feedback feedback-neutral" id="exp-fb" aria-hidden="false" aria-live="polite" style="display:block;">
+      Enter any two values to begin.
+    </div>
+
+    <div class="triangle-wrap" id="exp-tri" aria-live="polite" aria-label="Triangle diagram"></div>
+
+    <p style="font-size:0.82rem;color:var(--grey-400);margin-top:12px;">
+      💡 Try (3, 4, ?), (5, ?, 13), (?, 24, 25), or (7, 24, 25) to verify a triple.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL 3 · QUIZ / PRACTICE
+  ══════════════════════════════════════ -->
+  <div class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" aria-hidden="true">
+
+    <div class="quiz-header">
+      <span class="quiz-meta">Question <strong id="qNum">1</strong> of <strong id="qTot">8</strong></span>
+      <span class="score-pill">Score: <span id="scoreDisp">0</span></span>
+    </div>
+
+    <div class="problem-box" id="probBox" aria-live="polite" aria-atomic="true"></div>
+    <div class="triangle-wrap" id="probTri" aria-live="polite"></div>
+
+    <div class="answer-row">
+      <label for="ansInput">Your answer:</label>
+      <input class="ans-input" type="number" id="ansInput" step="0.01" min="0"
+             placeholder="?" aria-label="Enter your numerical answer"
+             onkeydown="if(event.key==='Enter')checkAnswer()"/>
+      <span class="unit-txt" id="unitTxt" aria-live="polite"></span>
+    </div>
+
+    <div class="attempt-row" aria-label="Attempt indicator" role="group">
+      <span>Attempts:</span>
+      <span class="pip" id="pip0" aria-hidden="true"></span>
+      <span class="pip" id="pip1" aria-hidden="true"></span>
+      <span class="pip" id="pip2" aria-hidden="true"></span>
+      <span class="visually-hidden" id="attemptSR" aria-live="polite"></span>
+    </div>
+
+    <div class="feedback" id="qFeedback" aria-hidden="true" role="alert" aria-atomic="true"></div>
+
+    <div class="quiz-controls">
+      <button class="btn" onclick="checkAnswer()" id="checkBtn" aria-label="Submit answer">Check ✓</button>
+      <button class="btn btn-secondary" onclick="giveHint()" id="hintBtn" aria-label="Request a hint">
+        💡 Hint <span class="hint-remain" id="hintLeft" aria-live="polite"></span>
+      </button>
+      <button class="btn btn-orange" onclick="nextQuestion()" id="nextQBtn" hidden aria-label="Proceed to next question">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL 4 · SUMMARY / RESULTS
+  ══════════════════════════════════════ -->
+  <div class="panel summary-center" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" aria-hidden="true">
+    <h2 style="justify-content:center;">📊 Module Results</h2>
+    <div class="big-score" aria-live="polite">
+      <span id="sumScore">0</span><span class="denom">/<span id="sumTotal">8</span></span>
+    </div>
+    <div class="star-row" id="sumStars" aria-live="polite" aria-label="Performance rating">☆☆☆</div>
+    <div class="score-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+         aria-valuenow="0" id="sumTrack" aria-label="Score percentage">
+      <div class="score-fill" id="sumFill" style="width:0%"></div>
+    </div>
+    <p class="summary-msg" id="sumMsg" aria-live="polite">Complete the Practice section to see your results here.</p>
+
+    <div class="key-list">
+      <h3>Module Summary</h3>
+      <div class="key-item">For any right triangle: a² + b² = c², where c is the hypotenuse.</div>
+      <div class="key-item">To find the hypotenuse: c = √(a² + b²) — square both legs, sum, then root.</div>
+      <div class="key-item">To find a missing leg: a = √(c² − b²) — subtract the known leg's square from c².</div>
+      <div class="key-item">The theorem is biconditional: a triangle is right-angled if and only if a² + b² = c².</div>
+      <div class="key-item">Pythagorean triples (e.g., 3-4-5, 5-12-13, 8-15-17) satisfy the equation with integer values.</div>
+      <div class="key-item">Real-world applications include structural analysis, navigation, medical imaging, and machine learning distance metrics.</div>
+    </div>
+
+    <button class="btn btn-orange" onclick="restartQuiz()" aria-label="Retake the practice section">🔄 Retake Practice</button>
+  </div>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════════════════ */
+function announce(msg) {
+  const r = document.getElementById('liveRegion');
+  r.textContent = '';
+  requestAnimationFrame(() => { r.textContent = msg; });
+}
+
+function showFeedback(id, type, html) {
+  const el = document.getElementById(id);
+  el.className = 'feedback feedback-' + type;
+  el.innerHTML = html;
+  el.setAttribute('aria-hidden', 'false');
+  announce(el.textContent);
+}
+
+function hideFeedback(id) {
+  const el = document.getElementById(id);
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '';
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROGRESS
+═══════════════════════════════════════════════════════════ */
+const prog = { learn: 0, explore: 0, quiz: 0 };
+
+function updateProgress() {
+  const pct = Math.round((prog.learn + prog.explore + prog.quiz) / 3);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressTrack').setAttribute('aria-valuenow', pct);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TABS
+═══════════════════════════════════════════════════════════ */
+const TABS = ['learn', 'explore', 'quiz', 'summary'];
+
+function switchTab(id) {
+  TABS.forEach(t => {
+    const btn   = document.getElementById('tab-' + t);
+    const panel = document.getElementById('panel-' + t);
+    const active = t === id;
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+  if (id === 'quiz' && questions.length === 0) initQuiz();
+  if (id === 'summary') renderSummary();
+  if (id === 'explore') initExplore();
+  announce((id.charAt(0).toUpperCase() + id.slice(1)) + ' section opened');
+}
+
+/* Keyboard navigation for tabs (arrow keys) */
+document.querySelector('.tab-nav').addEventListener('keydown', e => {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const idx  = tabs.indexOf(document.activeElement);
+  if (idx === -1) return;
+  if (e.key === 'ArrowRight') { tabs[(idx + 1) % tabs.length].focus(); e.preventDefault(); }
+  if (e.key === 'ArrowLeft')  { tabs[(idx - 1 + tabs.length) % tabs.length].focus(); e.preventDefault(); }
+  if (e.key === 'Enter' || e.key === ' ') { document.activeElement.click(); e.preventDefault(); }
+});
+
+/* ═══════════════════════════════════════════════════════════
+   LEARN · STEPS
+═══════════════════════════════════════════════════════════ */
+let currentStep = 0;
+const TOTAL_STEPS = 5;
+
+function buildStepIndicator() {
+  const wrap = document.getElementById('stepIndicator');
+  wrap.innerHTML = '';
+  for (let i = 0; i < TOTAL_STEPS; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'step-pip';
+    btn.textContent = i + 1;
+    btn.setAttribute('aria-label', 'Go to step ' + (i + 1));
+    if (i === 0) btn.setAttribute('aria-current', 'step');
+    btn.addEventListener('click', () => goToStep(i));
+    btn.id = 'pip-step-' + i;
+    wrap.appendChild(btn);
+  }
+}
+
+function goToStep(n) {
+  document.querySelectorAll('.learn-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+
+  document.querySelectorAll('.step-pip').forEach((p, i) => {
+    p.removeAttribute('aria-current');
+    p.classList.remove('visited');
+    if (i < n) p.classList.add('visited');
+    if (i === n) p.setAttribute('aria-current', 'step');
+  });
+
+  currentStep = n;
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  prevBtn.style.visibility = n === 0 ? 'hidden' : 'visible';
+  prevBtn.setAttribute('aria-hidden', n === 0 ? 'true' : 'false');
+
+  if (n === TOTAL_STEPS - 1) {
+    nextBtn.textContent = '✅ Begin Practice';
+    nextBtn.setAttribute('aria-label', 'Finish concepts and begin practice');
+    nextBtn.onclick = () => { finishLearn(); switchTab('quiz'); };
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.setAttribute('aria-label', 'Next lesson step');
+    nextBtn.onclick = () => changeStep(1);
+  }
+
+  prog.learn = Math.max(prog.learn, Math.round(((n + 1) / TOTAL_STEPS) * 100));
+  updateProgress();
+  announce('Step ' + (n + 1) + ' of ' + TOTAL_STEPS);
+}
+
+function changeStep(dir) {
+  goToStep(Math.min(Math.max(currentStep + dir, 0), TOTAL_STEPS - 1));
+}
+
+function finishLearn() {
+  prog.learn = 100;
+  document.getElementById('tab-learn').classList.add('tab-done');
+  updateProgress();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LEARN · KNOWLEDGE CHECK CHOICES
+═══════════════════════════════════════════════════════════ */
+function handleChoice(btn, groupId, correct, msg) {
+  const group = document.getElementById(groupId + '-group');
+  group.querySelectorAll('.choice-btn').forEach(b => {
+    b.disabled = true;
+    b.setAttribute('aria-checked', 'false');
+  });
+  btn.setAttribute('aria-checked', 'true');
+  btn.classList.add(correct ? 'opt-correct' : 'opt-wrong');
+  showFeedback(groupId + '-fb', correct ? 'correct' : 'hint',
+    (correct ? '✅ ' : '↩️ ') + msg);
+  if (correct) {
+    prog.learn = Math.max(prog.learn, Math.round(((currentStep + 1) / TOTAL_STEPS) * 100));
+    updateProgress();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SQUARES VISUAL
+═══════════════════════════════════════════════════════════ */
+function updateSquares() {
+  const a = +document.getElementById('slA').value;
+  const b = +document.getElementById('slB').value;
+  document.getElementById('slAv').textContent = a;
+  document.getElementById('slBv').textContent = b;
+  document.getElementById('slA').setAttribute('aria-valuenow', a);
+  document.getElementById('slB').setAttribute('aria-valuenow', b);
+
+  const a2 = a * a, b2 = b * b, c2 = a2 + b2, c = Math.sqrt(c2);
+  const unit = 18, minSz = 42, maxSz = 148;
+  const clamp = v => Math.min(Math.max(minSz, unit * v), maxSz);
+  const sA = clamp(a), sB = clamp(b), sC = clamp(c);
+
+  function setSq(id, sz, text, label) {
+    const el = document.getElementById(id);
+    el.style.width = el.style.height = sz + 'px';
+    el.style.fontSize = sz < 54 ? '0.7rem' : '0.9rem';
+    el.textContent = text;
+    el.setAttribute('aria-label', label);
+  }
+  setSq('sq-a', sA, 'a² = ' + a2, 'Square on side a, area ' + a2);
+  setSq('sq-b', sB, 'b² = ' + b2, 'Square on side b, area ' + b2);
+  setSq('sq-c', sC, 'c² = ' + c2, 'Square on hypotenuse, area ' + c2);
+
+  const res = document.getElementById('sq-result');
+  res.innerHTML = `${a}² + ${b}² = ${a2} + ${b2} = <strong>${c2}</strong>&emsp;→&emsp;c = √${c2} ≈ <strong>${c.toFixed(4)}</strong>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EXPLORE TAB
+═══════════════════════════════════════════════════════════ */
+let expTimer = null;
+function exploreDelay() { clearTimeout(expTimer); expTimer = setTimeout(runExplore, 350); }
+
+function initExplore() {
+  document.getElementById('exp-fb').className = 'feedback feedback-neutral';
+  document.getElementById('exp-fb').setAttribute('aria-hidden', 'false');
+  document.getElementById('exp-fb').style.display = 'block';
+  document.getElementById('exp-fb').textContent = 'Enter any two values to begin.';
+  drawExpTri(3, 4, 5);
+}
+
+function runExplore() {
+  const aV = parseFloat(document.getElementById('exa').value);
+  const bV = parseFloat(document.getElementById('exb').value);
+  const cV = parseFloat(document.getElementById('exc').value);
+  const hA = !isNaN(aV) && aV > 0;
+  const hB = !isNaN(bV) && bV > 0;
+  const hC = !isNaN(cV) && cV > 0;
+  const fb = document.getElementById('exp-fb');
+  fb.style.display = 'block';
+
+  function set(type, html) {
+    fb.className = 'feedback feedback-' + type;
+    fb.setAttribute('aria-hidden', 'false');
+    fb.innerHTML = html;
+    announce(fb.textContent.replace(/<[^>]+>/g, ''));
+    prog.explore = 100;
+    document.getElementById('tab-explore').classList.add('tab-done');
+    updateProgress();
+  }
+
+  if (hA && hB && !hC) {
+    const c2 = aV*aV + bV*bV, c = Math.sqrt(c2);
+    set('correct',
+      `<strong>Finding c (hypotenuse):</strong><br>
+       Step 1 — Square each leg: ${aV}² = ${(aV*aV).toFixed(4)}, ${bV}² = ${(bV*bV).toFixed(4)}<br>
+       Step 2 — Sum: ${(aV*aV).toFixed(4)} + ${(bV*bV).toFixed(4)} = ${c2.toFixed(4)}<br>
+       Step 3 — c = √${c2.toFixed(4)} = <strong>${c.toFixed(6)}</strong>`);
+    drawExpTri(aV, bV, c);
+  } else if (hA && hC && !hB) {
+    if (cV <= aV) { set('wrong', '⚠️ The hypotenuse must be strictly greater than each leg. Check your inputs.'); return; }
+    const b2 = cV*cV - aV*aV, b = Math.sqrt(b2);
+    set('correct',
+      `<strong>Finding b (leg):</strong><br>
+       Step 1 — b² = c² − a²<br>
+       Step 2 — ${cV}² − ${aV}² = ${(cV*cV).toFixed(4)} − ${(aV*aV).toFixed(4)} = ${b2.toFixed(4)}<br>
+       Step 3 — b = √${b2.toFixed(4)} = <strong>${b.toFixed(6)}</strong>`);
+    drawExpTri(aV, b, cV);
+  } else if (hB && hC && !hA) {
+    if (cV <= bV) { set('wrong', '⚠️ The hypotenuse must be strictly greater than each leg. Check your inputs.'); return; }
+    const a2 = cV*cV - bV*bV, a = Math.sqrt(a2);
+    set('correct',
+      `<strong>Finding a (leg):</strong><br>
+       Step 1 — a² = c² − b²<br>
+       Step 2 — ${cV}² − ${bV}² = ${(cV*cV).toFixed(4)} − ${(bV*bV).toFixed(4)} = ${a2.toFixed(4)}<br>
+       Step 3 — a = √${a2.toFixed(4)} = <strong>${a.toFixed(6)}</strong>`);
+    drawExpTri(a, bV, cV);
+  } else if (hA && hB && hC) {
+    const lhs = aV*aV + bV*bV, rhs = cV*cV, diff = Math.abs(lhs - rhs);
+    if (diff < 0.01) {
+      set('correct', `✅ <strong>Valid right triangle.</strong> ${aV}² + ${bV}² = ${lhs.toFixed(4)} = ${cV}² ✓`);
+    } else {
+      set('wrong', `❌ <strong>Not a right triangle.</strong> a² + b² = ${lhs.toFixed(4)}, but c² = ${rhs.toFixed(4)}. These are not equal (difference: ${diff.toFixed(4)}).`);
+    }
+    drawExpTri(aV, bV, cV);
+  } else {
+    fb.className = 'feedback feedback-neutral';
+    fb.setAttribute('aria-hidden', 'false');
+    fb.textContent = 'Enter any two values to begin.';
+  }
+}
+
+function drawExpTri(a, b, c) {
+  const wrap = document.getElementById('exp-tri');
+  const scale = 110 / Math.max(a, b, c);
+  const sw = b * scale + 20, sh = a * scale + 20;
+  const ox = 26, oy = 20;
+  wrap.innerHTML = `
+    <svg width="${sw + 56}" height="${sh + 44}" viewBox="0 0 ${sw+56} ${sh+44}"
+         aria-label="Right triangle with leg a=${a.toFixed(2)}, leg b=${b.toFixed(2)}, hypotenuse c=${c.toFixed(2)}"
+         role="img" aria-hidden="false" focusable="false">
+      <polygon points="${ox},${oy+sh} ${ox},${oy} ${ox+sw},${oy+sh}"
+        fill="#d6e4f7" stroke="#003366" stroke-width="2"/>
+      <rect x="${ox}" y="${oy+sh-20}" width="20" height="20" class="right-box"/>
+      <text x="${ox-20}" y="${oy+sh/2+5}" class="leg-label">${a.toFixed(2)}</text>
+      <text x="${ox+sw/2-10}" y="${oy+sh+20}" class="leg-label">${b.toFixed(2)}</text>
+      <text x="${ox+sw/2+4}" y="${oy+sh/2-4}" class="hyp-label">${c.toFixed(3)}</text>
+    </svg>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   QUIZ · DATA
+═══════════════════════════════════════════════════════════ */
+function buildQuestions() {
+  return [
+    {
+      type: 'hyp', a: 3, b: 4, correct: 5, unit: 'm',
+      context: 'A structural engineer is designing a cross-bracing element. The vertical post measures 3 m and the horizontal beam measures 4 m, meeting at a right angle.',
+      ask: 'Calculate the length of the diagonal brace (the hypotenuse).',
+      hints: [
+        'Identify your known quantities: a = 3 m and b = 4 m. Write out the full theorem before substituting values.',
+        'Square each leg independently: 3² = 9 and 4² = 16. What is their sum, and what does that sum represent in the equation?',
+        'You have c² = 25. Consider what operation isolates c — and what whole number satisfies that equation.'
+      ]
+    },
+    {
+      type: 'hyp', a: 5, b: 12, correct: 13, unit: 'm',
+      context: 'During a site survey, a surveyor establishes two perpendicular baselines of 5 m and 12 m.',
+      ask: 'What is the straight-line distance between the two far endpoints (the hypotenuse)?',
+      hints: [
+        'Write a² + b² = c² with a = 5 and b = 12. Focus on the right-hand side of the equation.',
+        'Compute 5² = 25 and 12² = 144. Sum these to find c².',
+        'c² = 169. What is √169? Consider whether 13 × 13 gives you the value you need.'
+      ]
+    },
+    {
+      type: 'leg', a: null, b: 15, c: 17, correct: 8, unit: 'ft',
+      context: 'A utility corridor forms a right triangle. The hypotenuse measures 17 ft and one leg measures 15 ft.',
+      ask: 'Determine the length of the missing leg (a).',
+      hints: [
+        'You know c and b. Rearrange the formula to isolate a². Which operation separates a² from the known terms?',
+        'a² = c² − b² = 17² − 15². Compute both squares carefully before subtracting.',
+        'You should obtain a² = 64. What positive value, when squared, gives 64? Consider small perfect squares.'
+      ]
+    },
+    {
+      type: 'hyp', a: 6, b: 8, correct: 10, unit: 'km',
+      context: 'An autonomous vehicle travels 6 km due north, then 8 km due east.',
+      ask: 'What is the straight-line displacement from the starting point? (Give the magnitude.)',
+      hints: [
+        'The northward and eastward paths are perpendicular — they form the two legs. The displacement is the hypotenuse.',
+        '6² + 8² = 36 + 64. What is that total, and what does it equal in the theorem?',
+        'c² = 100. What integer squared equals 100?'
+      ]
+    },
+    {
+      type: 'leg', a: 9, b: null, c: 15, correct: 12, unit: 'cm',
+      context: 'In a biomechanics lab, a force vector has a resultant magnitude of 15 cm on a scale diagram. Its horizontal component measures 9 cm.',
+      ask: 'Calculate the vertical component (leg b).',
+      hints: [
+        'b² = c² − a². Substitute the values you know and work through each squaring step individually.',
+        '15² = 225 and 9² = 81. Carry out the subtraction to find b².',
+        'b² = 144. What is the square root of 144? Verify by squaring your answer.'
+      ]
+    },
+    {
+      type: 'hyp', a: 8, b: 15, correct: 17, unit: 'mm',
+      context: 'A microfabrication lab produces a right-triangular mask with leg dimensions of 8 mm and 15 mm.',
+      ask: 'Find the length of the hypotenuse to verify the manufacturing specification.',
+      hints: [
+        'Set up a² + b² = c² with a = 8, b = 15. Squaring first avoids the common distributing-square-root error.',
+        '8² = 64 and 15² = 225. Sum these values to obtain c².',
+        'c² = 289. Is there an integer whose square is 289? Try 17 and check: 17² = ?'
+      ]
+    },
+    {
+      type: 'leg', a: null, b: 24, c: 25, correct: 7, unit: 'cm',
+      context: 'An imaging technician measures the hypotenuse of a triangular calibration target as 25 cm and one leg as 24 cm.',
+      ask: 'Find the length of the missing leg (a).',
+      hints: [
+        'a² = c² − b². Substitute c = 25 and b = 24. Squaring each separately first helps avoid arithmetic errors.',
+        '25² = 625 and 24² = 576. Compute the difference to find a².',
+        'a² = 49. What is √49? This is a known Pythagorean triple — 7-24-25.'
+      ]
+    },
+    {
+      type: 'check', a: 9, b: 40, c: 41, correct: 1, unit: '',
+      context: 'A contractor claims that a triangular section of land with sides 9 m, 40 m, and 41 m contains a right angle.',
+      ask: 'Is the claim valid? Enter 1 for Yes or 0 for No.',
+      hints: [
+        'To verify, test whether a² + b² = c². Assign the two smaller sides as legs and the largest as the hypotenuse.',
+        'Compute 9² + 40² = 81 + 1600. Compare the result with 41².',
+        '81 + 1600 = 1681. Now compute 41 × 41 and determine whether it matches.'
+      ]
+    }
+  ];
+}
+
+/* ═══════════════════════════════════════════════════════════
+   QUIZ · STATE & RENDER
+═══════════════════════════════════════════════════════════ */
+let questions = [], currentQ = 0, score = 0, attempts = 0, hintsUsed = 0, quizDone = false;
+const MAX_ATTEMPTS = 3, MAX_HINTS = 3;
+
+function initQuiz() {
+  questions = buildQuestions();
+  shuffle(questions);
+  currentQ = 0; score = 0; quizDone = false;
+  document.getElementById('qTot').textContent = questions.length;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (currentQ >= questions.length) { finishQuiz(); return; }
+  attempts = 0; hintsUsed = 0;
+  const q = questions[currentQ];
+
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('scoreDisp').textContent = score;
+
+  const aDisp = q.type === 'leg' && q.a === null ? '?' : (q.a ?? '—');
+  const bDisp = q.type === 'leg' && q.b === null ? '?' : (q.b ?? '—');
+  const cDisp = q.type === 'hyp' ? '?' : (q.c ?? '—');
+
+  document.getElementById('probBox').innerHTML =
+    `<strong>${q.context}</strong><br><br>${q.ask}`;
+
+  drawProbTri(aDisp, bDisp, cDisp, q.a, q.b);
+
+  const inp = document.getElementById('ansInput');
+  inp.value = ''; inp.className = 'ans-input'; inp.disabled = false;
+  inp.setAttribute('aria-invalid', 'false');
+  inp.focus();
+
+  document.getElementById('unitTxt').textContent = q.unit ? '(' + q.unit + ')' : '';
+  hideFeedback('qFeedback');
+  document.getElementById('nextQBtn').hidden = true;
+  document.getElementById('hintBtn').hidden = false;
+  document.getElementById('checkBtn').hidden = false;
+  updateHintLabel(q);
+  resetPips();
+}
+
+function drawProbTri(aD, bD, cD, aNum, bNum) {
+  const wrap = document.getElementById('probTri');
+  const na = typeof aNum === 'number' ? aNum : 6;
+  const nb = typeof bNum === 'number' ? bNum : 8;
+  const scale = 90 / Math.max(na, nb);
+  const sw = nb * scale + 24, sh = na * scale + 24;
+  const ox = 26, oy = 20;
+  wrap.innerHTML = `
+    <svg width="${sw+56}" height="${sh+42}" viewBox="0 0 ${sw+56} ${sh+42}"
+         aria-label="Right triangle diagram: leg a=${aD}, leg b=${bD}, hypotenuse c=${cD}"
+         role="img" focusable="false">
+      <polygon points="${ox},${oy+sh} ${ox},${oy} ${ox+sw},${oy+sh}"
+        fill="#d6e4f7" stroke="#003366" stroke-width="2"/>
+      <rect x="${ox}" y="${oy+sh-18}" width="18" height="18" class="right-box"/>
+      <text x="${ox-20}" y="${oy+sh/2+5}" class="leg-label">${aD}</text>
+      <text x="${ox+sw/2-8}" y="${oy+sh+18}" class="leg-label">${bD}</text>
+      <text x="${ox+sw/2+4}" y="${oy+sh/2-4}" class="hyp-label">${cD}</text>
+    </svg>`;
+}
+
+function resetPips() {
+  ['pip0','pip1','pip2'].forEach(id => {
+    const p = document.getElementById(id);
+    p.className = 'pip';
+  });
+  document.getElementById('attemptSR').textContent = '';
+}
+function markPip(i, type) {
+  document.getElementById('pip' + i).classList.add('pip-' + type);
+  document.getElementById('attemptSR').textContent =
+    'Attempt ' + (i+1) + ': ' + (type === 'right' ? 'correct' : 'incorrect');
+}
+function updateHintLabel(q) {
+  const rem = (q ? q.hints.length : 3) - hintsUsed;
+  document.getElementById('hintLeft').textContent = rem > 0 ? '(' + rem + ' remaining)' : '';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   QUIZ · CHECK ANSWER
+═══════════════════════════════════════════════════════════ */
+function checkAnswer() {
+  if (quizDone) return;
+  const inp = document.getElementById('ansInput');
+  const raw = inp.value.trim();
+  if (raw === '') { showFeedback('qFeedback','hint','Please enter a numerical value before submitting.'); return; }
+  const val = parseFloat(raw);
+  if (isNaN(val)) { showFeedback('qFeedback','hint','Please enter a valid number.'); return; }
+
+  const q = questions[currentQ];
+  const isCorrect = Math.abs(val - q.correct) < 0.05;
+
+  if (isCorrect) {
+    inp.className = 'ans-input state-correct';
+    inp.setAttribute('aria-invalid', 'false');
+    inp.disabled = true;
+    score++;
+    document.getElementById('scoreDisp').textContent = score;
+    markPip(attempts, 'right');
+    showFeedback('qFeedback', 'correct', getCorrectMsg(q));
+    document.getElementById('nextQBtn').hidden = false;
+    document.getElementById('hintBtn').hidden = true;
+    document.getElementById('checkBtn').hidden = true;
+    prog.quiz = Math.round(((currentQ + 1) / questions.length) * 100);
+    updateProgress();
+  } else {
+    attempts++;
+    markPip(attempts - 1, 'wrong');
+    inp.className = 'ans-input state-wrong';
+    inp.setAttribute('aria-invalid', 'true');
+    if (attempts >= MAX_ATTEMPTS) {
+      inp.disabled = true;
+      showFeedback('qFeedback', 'hint', getGuidanceMsg(q, val));
+      document.getElementById('nextQBtn').hidden = false;
+      document.getElementById('hintBtn').hidden = true;
+      document.getElementById('checkBtn').hidden = true;
+      prog.quiz = Math.max(prog.quiz, Math.round((currentQ / questions.length) * 100));
+      updateProgress();
+    } else {
+      showFeedback('qFeedback', 'wrong', getWrongMsg(q, val, attempts));
+    }
+  }
+}
+
+function getCorrectMsg(q) {
+  const pool = [
+    `✅ <strong>Correct.</strong> ${q.correct} ${q.unit} — your reasoning is sound. Move on when ready.`,
+    `✅ <strong>Well done.</strong> ${q.correct} ${q.unit}. The methodology is precisely applied.`,
+    `✅ <strong>Accurate.</strong> ${q.correct} ${q.unit}. That is the expected result.`,
+  ];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function getWrongMsg(q, val, att) {
+  if (att === 1) {
+    if (q.type === 'hyp') return `❌ Incorrect. Review your procedure: have you squared <em>both</em> legs before summing, and taken the square root at the final step — not before? Adjust and try again.`;
+    if (q.type === 'leg') return `❌ Incorrect. When solving for a leg, the formula rearranges to c² − (known leg)². Check whether you subtracted in the right order. Try again.`;
+    return `❌ Incorrect. Work through each step methodically. ${MAX_ATTEMPTS - att} attempt(s) remaining.`;
+  }
+  if (att === 2) {
+    if (val > q.correct * 1.8) return `❌ Your answer is significantly larger than expected. Have you taken the square root at the final step, or is your answer still in squared form?`;
+    if (val < q.correct * 0.6) return `❌ Your answer is smaller than expected. Confirm that you squared the values before operating on them, not after.`;
+    return `❌ Still not matching. Re-examine the intermediate values: square → add or subtract → root. One attempt remaining.`;
+  }
+  return `❌ Incorrect again. Use a hint to review a specific step in the solution process.`;
+}
+
+function getGuidanceMsg(q, val) {
+  let outline = '';
+  if (q.type === 'hyp') {
+    outline = `Start from a² + b² = c². Substitute a = ${q.a} and b = ${q.b}. Compute each square, sum them, then isolate c by taking the square root. Work each arithmetic step in sequence.`;
+  } else if (q.type === 'leg') {
+    const known = q.a === null ? `c = ${q.c}, b = ${q.b}` : `c = ${q.c}, a = ${q.a}`;
+    outline = `With ${known}, rearrange to: missing leg² = c² − (known leg)². Compute c² and the known leg² independently, subtract, then take the positive square root.`;
+  } else {
+    outline = `Assign the two smaller values as legs (a = ${q.a}, b = ${q.b}) and the largest as hypotenuse (c = ${q.c}). Compute a² + b² and separately compute c². Determine whether they are equal.`;
+  }
+  return `💡 <strong>Attempts exhausted.</strong> Here is a procedural outline — work it through independently:<br><br>${outline}`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   QUIZ · HINT
+═══════════════════════════════════════════════════════════ */
+function giveHint() {
+  const q = questions[currentQ];
+  if (hintsUsed >= q.hints.length) {
+    showFeedback('qFeedback', 'hint', 'No further hints are available for this question. Work through each step of the procedure systematically.');
+    return;
+  }
+  showFeedback('qFeedback', 'hint', '💡 <strong>Hint ' + (hintsUsed + 1) + ':</strong> ' + q.hints[hintsUsed]);
+  hintsUsed++;
+  updateHintLabel(q);
+}
+
+function nextQuestion() { currentQ++; renderQuestion(); }
+
+/* ═══════════════════════════════════════════════════════════
+   QUIZ · FINISH
+═══════════════════════════════════════════════════════════ */
+function finishQuiz() {
+  quizDone = true;
+  prog.quiz = 100;
+  document.getElementById('tab-quiz').classList.add('tab-done');
+  updateProgress();
+
+  document.getElementById('probBox').innerHTML =
+    `<strong>Practice complete.</strong> You answered all ${questions.length} questions. Review your results in the Results tab.`;
+  document.getElementById('probTri').innerHTML = '';
+  document.getElementById('ansInput').style.display = 'none';
+  document.getElementById('unitTxt').style.display = 'none';
+  document.querySelector('.answer-row label').style.display = 'none';
+  document.getElementById('hintBtn').hidden = true;
+  document.getElementById('checkBtn').hidden = true;
+  document.getElementById('nextQBtn').hidden = true;
+
+  showFeedback('qFeedback', 'correct',
+    `🎓 <strong>Practice session complete.</strong> Score: ${score} / ${questions.length}. Navigate to the <strong>Results</strong> tab for a full summary.`);
+
+  announce('Practice complete. Score: ' + score + ' out of ' + questions.length + '. Switching to results.');
+  setTimeout(() => switchTab('summary'), 2600);
+}
+
+function restartQuiz() {
+  score = 0; currentQ = 0; quizDone = false; questions = [];
+  prog.quiz = 0;
+  document.getElementById('tab-quiz').classList.remove('tab-done');
+  document.getElementById('ansInput').style.display = '';
+  document.getElementById('unitTxt').style.display = '';
+  document.querySelector('.answer-row label').style.display = '';
+  switchTab('quiz');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SUMMARY
+═══════════════════════════════════════════════════════════ */
+function renderSummary() {
+  const total = questions.length || 8;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('sumScore').textContent = score;
+  document.getElementById('sumTotal').textContent = total;
+  document.getElementById('sumFill').style.width = pct + '%';
+  document.getElementById('sumTrack').setAttribute('aria-valuenow', pct);
+  document.getElementById('sumStars').textContent = pct >= 88 ? '⭐⭐⭐' : pct >= 63 ? '⭐⭐☆' : '⭐☆☆';
+  let msg = '';
+  if (!quizDone) {
+    msg = 'Complete the Practice section to see your results here.';
+  } else if (pct >= 88) {
+    msg = 'Excellent performance. You demonstrate a strong command of the theorem and its applications. Consider exploring extensions such as the distance formula in n-dimensional space.';
+  } else if (pct >= 63) {
+    msg = 'Good foundation. Review the procedural steps for missing-leg problems and revisit the Concepts section if needed, then retake the practice.';
+  } else {
+    msg = 'Further review recommended. Return to the Concepts section, work through each knowledge check carefully, and use the Explorer tool before retaking the practice.';
+  }
+  document.getElementById('sumMsg').textContent = msg;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════ */
+buildStepIndicator();
+goToStep(0);
+updateSquares();
+updateProgress();
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
